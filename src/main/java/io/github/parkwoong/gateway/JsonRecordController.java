@@ -1,7 +1,7 @@
 package io.github.parkwoong.gateway;
 
-import io.github.parkwoong.gateway.backend.Backend;
-import io.github.parkwoong.gateway.backend.BackendRepository;
+import io.github.parkwoong.gateway.record.JsonRecord;
+import io.github.parkwoong.gateway.record.JsonRecordRepository;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,22 +11,22 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-public class BackendController {
-    private final BackendRepository repository;
+public class JsonRecordController {
+    private final JsonRecordRepository repository;
 
-    public BackendController(BackendRepository repository) {
+    public JsonRecordController(JsonRecordRepository repository) {
         this.repository = repository;
     }
 
-    @PostMapping("/api/backends")
-    public Backend save(@RequestBody Backend backend) {
-        return repository.save(backend);
+    @PostMapping("/api/records")
+    public JsonRecord save(@RequestBody JsonRecord record) {
+        return repository.save(record);
     }
 
-    @GetMapping("/api/backends/{pattern}")
-    public ResponseEntity<Backend> get(@PathVariable String pattern) {
+    @GetMapping("/api/records/{id}")
+    public ResponseEntity<JsonRecord> get(@PathVariable String id) {
         return repository
-                .findById(pattern)
+                .findById(id)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
