@@ -9,26 +9,25 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import io.github.parkwoong.gateway.record.JsonRecord;
 import io.github.parkwoong.gateway.record.JsonRecordRepository;
 
+import lombok.RequiredArgsConstructor;
+
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.context.TestConstructor;
 
 import java.util.Collections;
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
+@RequiredArgsConstructor
 class ConverterTest {
-    @Autowired
-    JsonRecordRepository repository;
-
-    @Autowired
-    MockMvc mvc;
-
-    @Autowired
-    JdbcTemplate jdbc;
+    private final JsonRecordRepository repository;
+    private final MockMvc mvc;
+    private final JdbcTemplate jdbc;
 
     @Test
     void savesAndReadsJsonMap() {
